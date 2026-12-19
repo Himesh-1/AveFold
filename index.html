@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Himesh Sharma — Software Engineer</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23445e78'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='27' fill='white'%3EHS%3C/text%3E%3C/svg%3E">
+  <script>
+    (() => {
+      let theme;
+      try { theme = localStorage.getItem('profile-theme'); } catch {}
+      if (theme !== 'light' && theme !== 'dark') theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #edf0f3; --card: #fff; --text: #20262d; --muted: #52606d;
+      --line: #445e7826; --soft: #f3f5f7; --accent: #445e78;
+      --accent-soft: #e5ecf3; --on-accent: #fff; --glow: #9db3cb42;
+      --shadow: 0 18px 55px #26384a12;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #101419; --card: #20262d; --text: #e5e9ee; --muted: #b3bfcb;
+      --line: #b3c9df24; --soft: #29323c; --accent: #a8c2dc;
+      --accent-soft: #304254; --on-accent: #17232f; --glow: #526e8b22;
+      --shadow: 0 18px 55px #0003;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; min-height: 100dvh; display: grid; place-items: center;
+      padding: clamp(12px, 4vw, 48px); background: var(--page); color: var(--text);
+      font: 16px/1.55 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    @media (min-width: 700px) {
+      body { background: radial-gradient(ellipse at 50% 25%, var(--glow), transparent 65%), var(--page); }
+    }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    a { color: var(--accent); text-underline-offset: 3px; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .card {
+      width: min(100%, 740px); min-width: 0; background: var(--card); border: 1px solid var(--line);
+      border-radius: 24px; box-shadow: var(--shadow); padding: clamp(20px, 4.5vw, 38px);
+    }
+    .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+    .eyebrow, .section-label { font-size: .72rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; color: var(--muted); }
+    .theme-toggle, .action, .skill { border: 1px solid transparent; background: var(--soft); border-radius: 12px; }
+    .theme-toggle { width: 44px; height: 44px; display: grid; place-items: center; }
+    svg { width: 20px; height: 20px; flex: none; }
+    .theme-toggle .sun, [data-theme="dark"] .theme-toggle .moon { display: none; }
+    [data-theme="dark"] .theme-toggle .sun { display: block; }
+    .identity { display: flex; align-items: center; gap: 20px; }
+    .identity > div:last-child { min-width: 0; }
+    .avatar {
+      display: grid; place-items: center; width: 78px; height: 78px; flex: none; border-radius: 22px;
+      background: linear-gradient(145deg, var(--accent-soft), var(--soft)); color: var(--accent);
+      box-shadow: inset 0 0 0 1px var(--line); font-size: 1.8rem; font-weight: 700; letter-spacing: -.04em;
+    }
+    h1, h2, h3, p { margin: 0; }
+    h1 { font-size: clamp(1.7rem, 5vw, 2.55rem); font-weight: 650; line-height: 1.15; letter-spacing: -.025em; }
+    .role { margin-top: 5px; font-weight: 600; color: var(--accent); }
+    .subtext { color: var(--muted); font-size: .91rem; margin: 22px 0 18px; line-height: 1.65; }
+    .socials, .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .socials, .actions { margin-top: 20px; }
+    .socials a { display: inline-flex; align-items: center; gap: 7px; font-size: .9rem; font-weight: 600; text-decoration: none; }
+    .socials a:hover { text-decoration: underline; }
+    .socials svg, .action svg { width: 17px; height: 17px; }
+    .actions { align-items: center; }
+    .action { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 9px 13px; font-size: .9rem; font-weight: 600; min-height: 42px; }
+    #copy-email { background: var(--accent-soft); color: var(--accent); }
+    #download-contact { background: transparent; border-color: var(--line); }
+    .status { color: var(--accent); font-size: .85rem; font-weight: 600; overflow-wrap: anywhere; }
+    .skills, .more { border-top: 1px solid var(--line); margin-top: 25px; padding-top: 22px; }
+    h2, summary { font-size: 1.1rem; font-weight: 700; letter-spacing: -.02em; }
+    .skill-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin-top: 13px; }
+    .skill { text-align: left; padding: 12px; min-width: 0; font-size: .9rem; font-weight: 650; line-height: 1.35; }
+    .skill small { display: block; color: var(--muted); font-size: .76rem; font-weight: 450; margin-top: 4px; }
+    .skill[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); box-shadow: inset 0 -3px var(--accent); }
+    .skill-detail { background: var(--soft); border-left: 3px solid var(--accent); border-radius: 10px; padding: 13px 15px; margin-top: 10px; color: var(--muted); font-size: .9rem; }
+    .more summary { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; cursor: pointer; list-style: none; border-radius: 10px; }
+    .more summary::-webkit-details-marker { display: none; }
+    .count { color: var(--muted); font-size: .75rem; font-weight: 450; letter-spacing: 0; }
+    .chevron { margin-left: auto; width: 18px; height: 18px; transition: transform .22s ease; }
+    .more[open] .chevron { transform: rotate(180deg); }
+    .more[open] .count { display: none; }
+    .disclosure { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .25s ease; }
+    .more[open] .disclosure { grid-template-rows: 1fr; }
+    .more.enhanced[open]:not(.is-expanded) .disclosure { grid-template-rows: 0fr; }
+    .disclosure-inner { min-height: 0; overflow: hidden; }
+    .more-content { padding-top: 16px; }
+    .section-label { margin: 20px 0 9px; }
+    .section-label:first-child { margin-top: 0; }
+    .project { padding: 14px; margin-bottom: 9px; border-radius: 12px; background: var(--soft); scroll-margin: 16px; }
+    .project h3 { font-size: 1rem; line-height: 1.35; }
+    .tags { display: flex; flex-wrap: wrap; gap: 5px; margin: 9px 0; }
+    .tags span { border-radius: 20px; background: var(--accent-soft); color: var(--accent); padding: 2px 8px; font-size: .72rem; font-weight: 600; }
+    .project p, .training p, .certs { color: var(--muted); font-size: .9rem; }
+    .project-links { display: flex; flex-wrap: wrap; gap: 14px; font-size: .85rem; margin-top: 8px; }
+    .project-links a { display: inline-flex; align-items: center; gap: 4px; text-decoration: none; font-weight: 600; }
+    .project-links a:hover, .project-links a:focus-visible { text-decoration: underline; }
+    .project-links svg { width: 14px; height: 14px; }
+    .project-links a::after { content: "↗"; font-size: .85em; }
+    .skill-detail a { font-weight: 600; }
+    .project.highlight { background: var(--accent-soft); }
+    .training { margin: 10px 0; }
+    .training-title { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 12px; }
+    .date { color: var(--muted); font-size: .8rem; font-variant-numeric: tabular-nums; }
+    .certs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; list-style: none; padding: 0; margin: 0; }
+    .certs li { background: var(--soft); border-radius: 10px; padding: 10px 12px; }
+    button, a, .project { transition: background-color .18s ease, color .18s ease, box-shadow .18s ease, transform .18s ease; }
+    @media (hover: hover) {
+      .theme-toggle:hover, .skill:hover, #download-contact:hover { background: var(--accent-soft); }
+      #copy-email:hover { box-shadow: inset 0 0 0 1px var(--accent); }
+      .project:hover { box-shadow: inset 0 0 0 1px var(--line); }
+    }
+    button:active { transform: scale(.98); }
+    @media (max-width: 540px) {
+      .card { border-radius: 18px; }
+      .topbar { margin-bottom: 18px; }
+      .identity { gap: 13px; }
+      .avatar { width: 58px; height: 58px; border-radius: 16px; font-size: 1.4rem; }
+      .skill-list, .certs { grid-template-columns: 1fr; }
+      .skill { padding: 10px 12px; }
+      .skill small { margin-top: 2px; }
+      .actions { align-items: stretch; }
+      .action { flex: 1 1 100%; }
+      .training-title { flex-direction: column; align-items: flex-start; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <header>
+      <div class="topbar">
+        <span class="eyebrow">Personal profile</span>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A9 9 0 0 1 9.5 3.5a9 9 0 1 0 11 11Z"/></svg>
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+        </button>
+      </div>
+      <div class="identity">
+        <div class="avatar" aria-hidden="true">HS</div>
+        <div><h1>Himesh Sharma</h1><p class="role">Software Engineer</p></div>
+      </div>
+      <p class="subtext">Jaipur, Rajasthan, India · B.Tech CSE, Poornima University (2023–2027) · CGPA 9.0/10</p>
+    </header>
+    <p class="bio">Final-year CS student building backend systems, REST APIs, and AI-powered full-stack apps. I focus on turning practical requirements into clean, reliable software with Python, modern APIs, and data pipelines.</p>
+    <nav class="socials" aria-label="Profile links">
+      <a href="https://www.linkedin.com/in/himesh-sharma-317058291" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM3.5 9h3v12h-3Zm6 0h3v1.6A4.2 4.2 0 0 1 16.2 8.7c3.4 0 4.3 2.2 4.3 5.4V21h-3v-6.1c0-1.7 0-3.5-2.1-3.5s-2.8 1.6-2.8 3.4V21H9.5Z"/></svg>LinkedIn</a>
+      <a href="https://github.com/Himesh-1" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1-4-2-6-2m15 5v-4c0-1-.3-1.7-1-2.2 3.3-.4 5-1.6 5-5.5 0-1.4-.5-2.5-1.4-3.4.2-.9.1-2.2-.4-3.4-1.4 0-2.7.7-3.6 1.4a13 13 0 0 0-7.2 0C8.5 4.2 7.2 3.5 5.8 3.5c-.5 1.2-.6 2.5-.4 3.4C4.5 7.8 4 8.9 4 10.3c0 3.9 1.7 5.1 5 5.5-.7.5-1 1.2-1 2.2v4"/></svg>GitHub</a>
+      <a href="https://leetcode.com/u/Himesh005/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-2 18"/></svg>LeetCode</a>
+    </nav>
+    <div class="actions">
+      <button class="action" id="copy-email" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>Copy Email</button>
+      <button class="action" id="download-contact" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/></svg>Download Contact (.vcf)</button>
+      <span class="status" id="copy-status" role="status"></span>
+    </div>
+    <section class="skills" aria-labelledby="skills-title">
+      <h2 id="skills-title">Technical Skills</h2>
+      <div class="skill-list">
+        <button class="skill" type="button" aria-pressed="true" aria-controls="skill-detail" data-skill="0">Python<small>FastAPI &amp; Django</small></button>
+        <button class="skill" type="button" aria-pressed="false" aria-controls="skill-detail" data-skill="1">REST APIs &amp; Databases<small>MySQL, MongoDB, FAISS &amp; Auth</small></button>
+        <button class="skill" type="button" aria-pressed="false" aria-controls="skill-detail" data-skill="2">JavaScript &amp; React<small>Responsive UI &amp; Dashboards</small></button>
+      </div>
+      <p class="skill-detail" id="skill-detail" aria-live="polite">Building backend services and API pipelines in FastAPI (used in MedQuery, Chatrospective, and CraftMyCV), plus Django fundamentals.</p>
+    </section>
+    <details class="more" id="projects-training">
+      <summary>
+        <span>Projects &amp; Training</span>
+        <span class="count">3 projects · 2 trainings · 4 certifications</span>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </summary>
+      <div class="disclosure"><div class="disclosure-inner"><div class="more-content">
+        <h2 class="section-label">Projects</h2>
+        <article class="project" id="medquery" tabindex="-1">
+          <h3>MedQuery — AI Healthcare Retrieval System</h3>
+          <div class="tags"><span>FastAPI</span><span>Python</span><span>FAISS</span><span>MongoDB</span><span>RAG</span></div>
+          <p>RAG system pulling from PubMed, OpenFDA, and web sources through REST APIs for more reliable medical answers.</p>
+          <div class="project-links"><a href="https://github.com/Himesh-1/medquery" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://medquery-1-6p6n.onrender.com/" target="_blank" rel="noopener noreferrer">Live</a></div>
+        </article>
+        <article class="project" id="chatrospective" tabindex="-1">
+          <h3>Chatrospective — AI Analytics Platform</h3>
+          <div class="tags"><span>React</span><span>FastAPI</span><span>NLP</span><span>MongoDB</span></div>
+          <p>NLP pipelines for sentiment, toxicity, and engagement across 10,000+ messages with a live React dashboard.</p>
+          <div class="project-links"><a href="https://github.com/Himesh-1/chat-analyzer" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://chat-analyzer-psi.vercel.app/" target="_blank" rel="noopener noreferrer">Live</a></div>
+        </article>
+        <article class="project" id="craftmycv" tabindex="-1">
+          <h3>CraftMyCV — AI Resume Optimization Engine</h3>
+          <div class="tags"><span>React</span><span>FastAPI</span><span>LLM APIs</span></div>
+          <p>Resume parsing, skill extraction, role recommendations, and ATS alignment workflows.</p>
+          <div class="project-links"><a href="https://github.com/Himesh-1/CraftMyCV" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://craft-my-cv-three.vercel.app/" target="_blank" rel="noopener noreferrer">Live</a></div>
+        </article>
+        <h2 class="section-label">Self-Paced Virtual Training</h2>
+        <div class="training"><div class="training-title"><strong>Microsoft AI Azure Virtual Program</strong><span class="date">June 2025</span></div><p>ML pipelines integrating APIs, data processing, and cloud AI services.</p></div>
+        <div class="training"><div class="training-title"><strong>Shell AI Virtual Program</strong><span class="date">July 2025</span></div><p>Data-driven optimization, model evaluation, tuning, and iterative refinement.</p></div>
+        <h2 class="section-label">Certifications</h2>
+        <ul class="certs"><li>Oracle OCI Multicloud Architect 2025</li><li>Oracle Database@AWS Architect 2025</li><li>NPTEL — Cloud IoT Edge ML (IIT Kanpur)</li><li>NPTEL — Programming in C (IIT Kanpur)</li></ul>
+      </div></div></div>
+    </details>
+  </main>
+  <script>
+    const root = document.documentElement;
+    const themeButton = document.getElementById('theme-toggle');
+    const syncTheme = () => {
+      const dark = root.dataset.theme === 'dark';
+      themeButton.setAttribute('aria-pressed', String(dark));
+      themeButton.setAttribute('aria-label', 'Dark mode');
+      themeButton.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+    };
+    syncTheme();
+    themeButton.addEventListener('click', () => {
+      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem('profile-theme', root.dataset.theme); } catch {}
+      syncTheme();
+    });
+    const details = [
+      'Building backend services and API pipelines in FastAPI (used in MedQuery, Chatrospective, and CraftMyCV), plus Django fundamentals.',
+      'Designing REST APIs, auth basics, third-party API integrations (PubMed, OpenFDA), and working with MongoDB, MySQL, and FAISS vector search.',
+      'Building responsive interfaces and wiring React dashboards to backend APIs (used in Chatrospective and CraftMyCV).'
+    ];
+    const skills = [...document.querySelectorAll('.skill')];
+    skills.forEach((button, index) => button.addEventListener('click', () => {
+      skills.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+      renderDetail(details[index]);
+    }));
+    const detail = document.getElementById('skill-detail');
+    const projectIds = { MedQuery: 'medquery', Chatrospective: 'chatrospective', CraftMyCV: 'craftmycv' };
+    function renderDetail(message) {
+      detail.replaceChildren();
+      message.split(/(MedQuery|Chatrospective|CraftMyCV)/).forEach(part => {
+        if (!projectIds[part]) {
+          detail.append(part);
+          return;
+        }
+        const link = document.createElement('a');
+        link.href = '#' + projectIds[part];
+        link.textContent = part;
+        detail.append(link);
+      });
+    }
+    renderDetail(details[0]);
+    const disclosure = document.getElementById('projects-training');
+    const summary = disclosure.querySelector('summary');
+    const panel = disclosure.querySelector('.disclosure');
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    let closeTimer;
+    disclosure.classList.add('enhanced');
+    function setDisclosure(open) {
+      clearTimeout(closeTimer);
+      if (open) {
+        disclosure.open = true;
+        panel.inert = false;
+        panel.getBoundingClientRect();
+        disclosure.classList.add('is-expanded');
+      } else {
+        panel.inert = true;
+        disclosure.classList.remove('is-expanded');
+        closeTimer = setTimeout(() => { disclosure.open = false; }, reducedMotion.matches ? 0 : 260);
+      }
+    }
+    summary.addEventListener('click', event => {
+      event.preventDefault();
+      setDisclosure(!disclosure.classList.contains('is-expanded'));
+    });
+    let highlightTimer;
+    detail.addEventListener('click', event => {
+      const link = event.target.closest('a');
+      if (!link) return;
+      event.preventDefault();
+      const project = document.getElementById(link.hash.slice(1));
+      setDisclosure(true);
+      setTimeout(() => {
+        project.focus({ preventScroll: true });
+        project.scrollIntoView({ behavior: reducedMotion.matches ? 'instant' : 'smooth', block: 'center' });
+        document.querySelectorAll('.project.highlight').forEach(item => item.classList.remove('highlight'));
+        project.classList.add('highlight');
+        clearTimeout(highlightTimer);
+        highlightTimer = setTimeout(() => project.classList.remove('highlight'), 1800);
+      }, reducedMotion.matches ? 0 : 260);
+    });
+    const email = 'himeshsharma107@gmail.com';
+    let statusTimer;
+    document.getElementById('copy-email').addEventListener('click', async () => {
+      let copied = false;
+      try { await navigator.clipboard.writeText(email); copied = true; } catch {}
+      if (!copied) {
+        const field = document.createElement('textarea');
+        field.value = email;
+        field.style.cssText = 'position:fixed;left:-9999px;top:0';
+        document.body.appendChild(field);
+        field.select();
+        try { copied = document.execCommand('copy'); } catch {}
+        field.remove();
+        document.getElementById('copy-email').focus();
+      }
+      const status = document.getElementById('copy-status');
+      status.textContent = copied ? 'Copied' : email;
+      clearTimeout(statusTimer);
+      statusTimer = setTimeout(() => { status.textContent = ''; }, copied ? 2200 : 8000);
+    });
+    document.getElementById('download-contact').addEventListener('click', () => {
+      const urls = [
+        'https://www.linkedin.com/in/himesh-sharma-317058291',
+        'https://github.com/Himesh-1', 'https://leetcode.com/u/Himesh005/'
+      ];
+      const note = 'NOTE:' + ['LinkedIn: ' + urls[0], 'GitHub: ' + urls[1], 'LeetCode: ' + urls[2]].join('\\n');
+      const foldedNote = note.match(/.{1,73}/g).join('\r\n ');
+      const card = [
+        'BEGIN:VCARD', 'VERSION:3.0', 'N:Sharma;Himesh;;;', 'FN:Himesh Sharma',
+        'TITLE:Software Engineer', 'ADR:;;;Jaipur;Rajasthan;;India', 'EMAIL;TYPE=INTERNET,PREF:' + email,
+        ...urls.map(url => 'URL:' + url), foldedNote, 'END:VCARD', ''
+      ].join('\r\n');
+      const url = URL.createObjectURL(new Blob([card], { type: 'text/vcard;charset=utf-8' }));
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'Himesh-Sharma.vcf';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+  </script>
+</body>
+</html>
